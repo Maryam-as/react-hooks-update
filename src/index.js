@@ -1,24 +1,16 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import { Provider } from 'react-redux';
-import { combineReducers, createStore } from 'redux';
-import { BrowserRouter } from 'react-router-dom';
+import ReactDOM from "react-dom/client";
 
-import './index.css';
-import App from './App';
-import productReducer from './store/reducers/products';
+import { BrowserRouter } from "react-router-dom";
 
-const rootReducer = combineReducers({
-  shop: productReducer,
-});
+import "./index.css";
+import App from "./App";
+import ProductsContextProvider from "./context/products-context";
 
-const store = createStore(rootReducer);
-
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
-  <Provider store={store}>
+  <ProductsContextProvider>
     <BrowserRouter>
       <App />
     </BrowserRouter>
-  </Provider>
+  </ProductsContextProvider>
 );
