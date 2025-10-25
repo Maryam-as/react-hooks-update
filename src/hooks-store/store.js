@@ -44,3 +44,21 @@ export const useStore = () => {
   // Return the current global state and the dispatch function
   return [globalState, dispatch];
 };
+
+/**
+ * Initializes the store with user-defined actions and optional initial state
+ *
+ * userActions - an object mapping action identifiers to functions
+ *               that take the current state and return a partial state update
+ * initialState - optional initial state to populate the global state
+ */
+export const initStore = (userActions, initialState) => {
+  // If an initial state is provided, merge it into the globalState
+  if (initialState) {
+    globalState = { ...globalState, ...initialState };
+  }
+
+  // Merge user-defined actions into the actions object
+  // This allows dispatching them later via the useStore hook
+  actions = { ...actions, ...userActions };
+};
