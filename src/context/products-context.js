@@ -2,6 +2,7 @@ import { createContext, useState } from "react";
 
 export const ProductsContext = createContext({
   products: [],
+  toggleFavorite: (id) => {},
 });
 
 export default function ProductsContextProvider(props) {
@@ -32,8 +33,25 @@ export default function ProductsContextProvider(props) {
     },
   ]);
 
+  const toggleFavorite = (productId) => {
+    setProductsList((currentProductsList) => {
+      const prodIndex = currentProductsList.findIndex(
+        (p) => p.id === productId
+      );
+      const newFavStatus = !currentProductsList[prodIndex].isFavorite;
+      const updatedProductsList = [...currentProductsList];
+      updatedProductsList[prodIndex] = {
+        ...currentProductsList[prodIndex],
+        isFavorite: newFavStatus,
+      };
+      return updatedProductsList;
+    });
+  };
+
   return (
-    <ProductsContext.Provider value={{ products: productsList }}>
+    <ProductsContext.Provider
+      value={{ products: productsList, toggleFavorite }}
+    >
       {props.children}
     </ProductsContext.Provider>
   );
