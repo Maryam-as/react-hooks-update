@@ -3,13 +3,29 @@ import { useState, useEffect } from "react";
 // Global variables shared across all components using this custom store.
 let globalState = {}; // holds the shared state accessible by any component
 let listeners = []; // keeps track of all components that need to be re-rendered when the state changes
-let actions = {};
+let actions = {}; // holds functions that update globalState based on an action identifier
 
 // Custom hook for managing and subscribing to the global store
-const useStore = () => {
+export const useStore = () => {
   // Create a state setter that can trigger a re-render when globalState changes.
   // We only care about the setter function here, not the current state value.
   const setState = useState(globalState)[1];
+
+  // Dispatch function to update global state
+  const dispatch = (actionIdentifier) => {
+    // Call the corresponding action function with the current globalState
+    // The action function returns a partial state update
+    const newState = actions[actionIdentifier](globalState);
+
+    // Merge the new state into the existing global state
+    globalState = { ...globalState, ...newState };
+
+    // Notify all subscribed components by calling their setState functions
+    // This triggers a re-render so components see the updated state
+    for (const listener of listeners) {
+      listener(globalState);
+    }
+  };
 
   // useEffect ensures that whenever a component uses this hook,
   // it "subscribes" to state changes, and unsubscribes when unmounted.
@@ -24,4 +40,7 @@ const useStore = () => {
       listeners = listeners.filter((li) => li !== setState);
     };
   }, [setState]);
+
+  // Return the current global state and the dispatch function
+  return [globalState, dispatch];
 };
