@@ -1,8 +1,15 @@
+import { useContext } from "react";
+
 import Card from "../UI/Card";
 import "./ProductItem.css";
+import { ProductsContext } from "../../context/products-context";
 
 const ProductItem = (props) => {
-  const toggleFavHandler = () => {};
+  const { toggleFavorite } = useContext(ProductsContext);
+
+  const toggleFavHandler = () => {
+    toggleFavorite(props.id);
+  };
 
   return (
     <Card style={{ marginBottom: "1rem" }}>
