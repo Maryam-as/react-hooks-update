@@ -12,10 +12,10 @@ export const useStore = () => {
   const setState = useState(globalState)[1];
 
   // Dispatch function to update global state
-  const dispatch = (actionIdentifier) => {
+  const dispatch = (actionIdentifier, payload) => {
     // Call the corresponding action function with the current globalState
     // The action function returns a partial state update
-    const newState = actions[actionIdentifier](globalState);
+    const newState = actions[actionIdentifier](globalState, payload);
 
     // Merge the new state into the existing global state
     globalState = { ...globalState, ...newState };
