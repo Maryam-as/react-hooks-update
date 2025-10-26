@@ -1,13 +1,10 @@
-import { useContext } from "react";
-
 import FavoriteItem from "../components/Favorites/FavoriteItem";
+import { useStore } from "../hooks-store/store";
 import "./Products.css";
-import { ProductsContext } from "../context/products-context";
 
 const Favorites = (props) => {
-  const { products } = useContext(ProductsContext);
-
-  const favoriteProducts = products.filter((p) => p.isFavorite);
+  const state = useStore()[0];
+  const favoriteProducts = state.products.filter((p) => p.isFavorite);
 
   let content = <p className="placeholder">Got no favorites yet!</p>;
   if (favoriteProducts.length > 0) {
