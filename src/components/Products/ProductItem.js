@@ -1,9 +1,16 @@
+import { memo } from "react";
+
 import Card from "../UI/Card";
 import { useStore } from "../../hooks-store/store";
 import "./ProductItem.css";
 
-const ProductItem = (props) => {
-  const dispatch = useStore()[1];
+// Wrap ProductItem with React.memo to prevent unnecessary re-renders
+// if the props haven't changed
+const ProductItem = memo((props) => {
+  // Pass false to useStore to only get dispatch without subscribing to state updates
+  // This avoids re-rendering ProductItem when global state changes,
+  // since it only needs to dispatch actions
+  const dispatch = useStore(false)[1];
 
   const toggleFavHandler = () => {
     dispatch("TOGGLE_FAV", props.id);
@@ -23,6 +30,6 @@ const ProductItem = (props) => {
       </div>
     </Card>
   );
-};
+});
 
 export default ProductItem;
